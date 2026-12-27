@@ -14,7 +14,7 @@ export const services: Service[] = [
     description: 'Professional deep cleaning and repair services for all carpet types.',
     fullDescription: 'Our expert carpet cleaning and repair service restores your carpets to their original beauty. We use advanced cleaning technology and eco-friendly solutions to remove deep-seated dirt, stains, and allergens.',
     benefits: [
-      'Deep steam cleaning removes 99% of bacteria',
+      'Deep steam cleaning that lifts dirt, stains and odors',
       'Eco-friendly cleaning solutions safe for pets and children',
       'Professional repair for tears, burns, and damage',
       'Fast drying time with industrial equipment',

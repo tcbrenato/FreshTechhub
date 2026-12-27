@@ -1,10 +1,16 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { CheckCircle, Star, ArrowRight, ShieldCheck, Clock, Award } from 'lucide-react';
+import { CheckCircle, ArrowRight, ShieldCheck, Clock, Award } from 'lucide-react';
 import { services } from '../data/services';
-import { testimonials } from '../data/testimonials';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Home() {
+  usePageMeta(
+    'FreshTech Solutions LLC | Cleaning & Restoration in Lanham, MD',
+    'Professional cleaning and restoration services in Lanham, MD: carpet, house, wall, floor and car cleaning, interior design and pest control.',
+    '/'
+  );
+
   const [heroImageIndex, setHeroImageIndex] = useState(0);
 
   const heroImages = [
@@ -22,25 +28,6 @@ export default function Home() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const galleryImages = [
-    {
-      before: '/after1.png',
-      after: '/before1.png'
-    },
-    {
-      before: '/before2.png',
-      after: '/after2.png'
-    },
-    {
-      before: '/before3.png',
-      after: '/after3.png'
-    },
-    {
-      before: '/after4.png',
-      after: '/before4.png'
-    }
-  ];
 
   return (
     <div className="overflow-x-hidden">
@@ -65,7 +52,7 @@ export default function Home() {
               </h1>
 
               <p className="text-base md:text-lg text-gray-500 max-w-md leading-relaxed">
-                The gold standard in professional cleaning. We don't just clean , we revitalise your environment.
+                The gold standard in professional cleaning. We don't just clean, we revitalize your environment.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 pt-1">
@@ -119,7 +106,7 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: <ShieldCheck className="w-7 h-7" />, title: 'Certified Pros', desc: 'Background-checked and rigorously trained experts.' },
+              { icon: <ShieldCheck className="w-7 h-7" />, title: 'Professional Team', desc: 'Careful, reliable cleaners who treat your space with respect.' },
               { icon: <Clock className="w-7 h-7" />,       title: 'Always On Time',  desc: 'Precision scheduling because your time is valuable.' },
               { icon: <Award className="w-7 h-7" />,       title: 'Eco-Premium',     desc: 'High-end, sustainable products for a safer home.' },
               { icon: <CheckCircle className="w-7 h-7" />, title: 'Guaranteed',      desc: '100% satisfaction or we return at no cost.' },
@@ -180,72 +167,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── 4. BEFORE / AFTER GALLERY ─── */}
-      <section className="py-24 bg-gray-900 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <p className="text-xs font-bold text-[#FFD60A] uppercase tracking-widest mb-3">Our results</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold italic">The Transformation</h2>
-            <p className="mt-3 text-gray-400 text-sm"></p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {galleryImages.map((image, index) => (
-              <div key={index} className="group relative h-64 rounded-xl overflow-hidden border border-white/10">
-                <img
-                  src={image.before}
-                  alt="Before"
-                  className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 group-hover:opacity-0"
-                />
-                <img
-                  src={image.after}
-                  alt="After"
-                  className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 5. TESTIMONIALS ─── */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <p className="text-xs font-bold text-[#0057B8] uppercase tracking-widest mb-3">Client stories</p>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900">Elite Testimonials</h2>
-            <p className="mt-3 text-gray-500 text-sm">Trusted by those who value excellence</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {testimonials.map((t) => (
-              <div key={t.id} className="bg-gray-50 p-6 rounded-2xl border border-gray-100 hover:shadow-md transition-shadow flex flex-col justify-between">
-                <div>
-                  <div className="flex mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 text-[#FFD60A] fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed italic">"{t.content}"</p>
-                </div>
-                <div className="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100">
-                  <img
-                    src={t.image}
-                    alt={t.name}
-                    className="w-10 h-10 rounded-full object-cover shrink-0"
-                  />
-                  <div>
-                    <p className="text-xs font-bold text-gray-900 leading-tight">{t.name}</p>
-                    <p className="text-[10px] text-gray-400 mt-0.5">{t.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 6. FINAL CTA ─── */}
+      {/* ─── 4. FINAL CTA ─── */}
       <section className="relative py-28 bg-[#0057B8] overflow-hidden">
         {/* Decorative blobs */}
         <div aria-hidden="true" className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
@@ -256,7 +178,7 @@ export default function Home() {
             Ready for a Fresh Start?
           </h2>
           <p className="text-lg md:text-xl text-blue-100 mb-10">
-            Join 5,000+ happy clients who trust FreshTech for a spotless, healthy environment.
+            Tell us about your space and get a free quote for a spotless, healthy environment.
           </p>
           <Link
             to="/contact"
