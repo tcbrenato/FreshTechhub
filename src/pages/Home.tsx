@@ -106,7 +106,7 @@ export default function Home() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: <ShieldCheck className="w-7 h-7" />, title: 'Certified Pros', desc: 'Background-checked and rigorously trained experts.' },
+              { icon: <ShieldCheck className="w-7 h-7" />, title: 'Professional Team', desc: 'Careful, reliable cleaners who treat your space with respect.' },
               { icon: <Clock className="w-7 h-7" />,       title: 'Always On Time',  desc: 'Precision scheduling because your time is valuable.' },
               { icon: <Award className="w-7 h-7" />,       title: 'Eco-Premium',     desc: 'High-end, sustainable products for a safer home.' },
               { icon: <CheckCircle className="w-7 h-7" />, title: 'Guaranteed',      desc: '100% satisfaction or we return at no cost.' },
