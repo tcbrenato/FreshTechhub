@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
@@ -25,7 +25,7 @@ export default function Header() {
   };
 
   // Composant réutilisable pour les liens avec effet de soulignement
-  const NavLink = ({ to, children }) => {
+  const NavLink = ({ to, children }: { to: string; children: ReactNode }) => {
     const isActive = location.pathname === to;
     return (
       <Link
@@ -94,6 +94,7 @@ export default function Header() {
           {/* Bouton Mobile */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             className="md:hidden p-2 text-white hover:text-[#FFD60A] transition-colors"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

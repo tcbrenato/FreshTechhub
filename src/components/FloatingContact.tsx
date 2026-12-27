@@ -1,8 +1,9 @@
 import { MessageCircle } from 'lucide-react';
+import { contact } from '../data/contact';
 
 export default function FloatingContact() {
   const handleWhatsAppClick = () => {
-    window.open('https://wa.me/1234567890', '_blank');
+    window.open(contact.whatsappUrl, '_blank', 'noopener');
   };
 
   return (

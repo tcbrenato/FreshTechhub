@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, MapPin, Mail, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Sparkles, MapPin, Mail, Phone } from 'lucide-react';
+import { contact } from '../data/contact';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -65,54 +66,29 @@ export default function Footer() {
               <li className="flex items-start space-x-3 text-sm">
                 <MapPin className="w-5 h-5 text-[#FFD60A] flex-shrink-0 mt-0.5" />
                 <span className="text-gray-400">
-                  10411 Greenbelt Road<br />
-                  Lanham, MD 20706
+                  {contact.addressLine1}<br />
+                  {contact.addressLine2}
                 </span>
               </li>
               <li className="flex items-center space-x-3 text-sm">
                 <Mail className="w-5 h-5 text-[#FFD60A] flex-shrink-0" />
                 <a
-                  href="mailto:contact@freshtechhub.com"
+                  href={`mailto:${contact.email}`}
                   className="text-gray-400 hover:text-[#FFD60A] transition-colors"
                 >
-                  contact@freshtechhub.com
+                  {contact.email}
+                </a>
+              </li>
+              <li className="flex items-center space-x-3 text-sm">
+                <Phone className="w-5 h-5 text-[#FFD60A] flex-shrink-0" />
+                <a
+                  href={contact.phoneHref}
+                  className="text-gray-400 hover:text-[#FFD60A] transition-colors"
+                >
+                  {contact.phoneDisplay}
                 </a>
               </li>
             </ul>
-
-            <div className="mt-6">
-              <h4 className="text-sm font-semibold mb-3">Follow Us</h4>
-              <div className="flex space-x-3">
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#0057B8] transition-colors"
-                  aria-label="Facebook"
-                >
-                  <Facebook className="w-5 h-5" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#0057B8] transition-colors"
-                  aria-label="Twitter"
-                >
-                  <Twitter className="w-5 h-5" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#0057B8] transition-colors"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="w-5 h-5" />
-                </a>
-                <a
-                  href="#"
-                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-[#0057B8] transition-colors"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
           </div>
         </div>
 

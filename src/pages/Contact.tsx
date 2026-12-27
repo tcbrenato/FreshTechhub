@@ -1,26 +1,51 @@
 import { useState, FormEvent } from 'react';
 import { MapPin, Mail, Phone, Send } from 'lucide-react';
 import { services } from '../data/services';
+import { contact } from '../data/contact';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Contact() {
+  usePageMeta(
+    'Contact & Free Quote | FreshTech Solutions LLC',
+    'Request a free cleaning or restoration quote from FreshTech Solutions LLC in Lanham, MD. Call +1 (240) 978-4155.',
+    '/contact'
+  );
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     service: '',
     description: '',
-    budget: ''
+    budget: '',
+    website: ''
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
+  const [submitFailed, setSubmitFailed] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitMessage('');
+    setSubmitFailed(false);
 
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const response = await fetch('/send-quote.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      // Only a JSON { ok: true } counts: a host without PHP could answer 200 with the HTML page.
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error('Quote request not sent');
+    } catch {
+      // Keep what the visitor typed so nothing is lost.
+      setSubmitFailed(true);
+      setIsSubmitting(false);
+      return;
+    }
 
     setSubmitMessage('Thank you! We will contact you shortly.');
     setFormData({
@@ -29,13 +54,10 @@ export default function Contact() {
       phone: '',
       service: '',
       description: '',
-      budget: ''
+      budget: '',
+      website: ''
     });
     setIsSubmitting(false);
-
-    setTimeout(() => {
-      setSubmitMessage('');
-    }, 5000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -74,8 +96,8 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Address</h3>
                     <p className="text-gray-600">
-                      10411 Greenbelt Road<br />
-                      Lanham, MD 20706
+                      {contact.addressLine1}<br />
+                      {contact.addressLine2}
                     </p>
                   </div>
                 </div>
@@ -87,10 +109,10 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                     <a
-                      href="mailto:contact@freshtechhub.com"
+                      href={`mailto:${contact.email}`}
                       className="text-[#0057B8] hover:text-[#003d82]"
                     >
-                      contact@freshtechhub.com
+                      {contact.email}
                     </a>
                   </div>
                 </div>
@@ -102,10 +124,10 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
                     <a
-                      href="tel:+1234567890"
+                      href={contact.phoneHref}
                       className="text-[#0057B8] hover:text-[#003d82]"
                     >
-                      +1 (234) 567-8900
+                      {contact.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -113,7 +135,7 @@ export default function Contact() {
 
               <div className="mt-8 bg-white rounded-xl overflow-hidden shadow-sm">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3101.7234567890123!2d-76.8647!3d38.9637!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7c1234567890%3A0x1234567890abcdef!2s10411%20Greenbelt%20Rd%2C%20Lanham%2C%20MD%2020706!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus"
+                  src={contact.mapEmbedUrl}
                   width="100%"
                   height="300"
                   style={{ border: 0 }}
@@ -173,7 +195,7 @@ export default function Contact() {
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0057B8] focus:border-transparent outline-none transition"
-                    placeholder="+1 (234) 567-8900"
+                    placeholder="(240) 555-0123"
                   />
                 </div>
 
@@ -229,8 +251,31 @@ export default function Contact() {
                   />
                 </div>
 
+                {/* Hidden from people; bots that fill it in are ignored */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                {submitFailed && (
+                  <div role="alert" className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                    Sorry, your request could not be sent. Please call{' '}
+                    <a href={contact.phoneHref} className="font-semibold underline">{contact.phoneDisplay}</a>{' '}
+                    or email{' '}
+                    <a href={`mailto:${contact.email}`} className="font-semibold underline">{contact.email}</a>.
+                  </div>
+                )}
+
                 {submitMessage && (
-                  <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
+                  <div role="status" className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
                     {submitMessage}
                   </div>
                 )}

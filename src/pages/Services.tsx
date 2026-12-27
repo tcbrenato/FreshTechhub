@@ -2,8 +2,15 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, CheckCircle, ArrowRight } from 'lucide-react';
 import { services, Service } from '../data/services';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export default function Services() {
+  usePageMeta(
+    'Our Services | FreshTech Solutions LLC',
+    'Carpet cleaning and repair, house cleaning, wall and floor washing, car washing, interior design and pest control in Lanham, MD.',
+    '/services'
+  );
+
   const [selectedService, setSelectedService] = useState<Service | null>(null);
 
   const scrollToTop = () => {
